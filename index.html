@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contrôle N°1 — S1 — 1ère Année APIC — 2025/2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Times New Roman', serif;
+    font-size: 12pt;
+    background: #f0f0f0;
+  }
+
+  /* ── PAGE A4 paysage : 2 copies côte à côte ── */
+  .page {
+    width: 297mm;
+    height: 210mm;
+    display: flex;
+    flex-direction: row;
+    background: white;
+    margin: 10px auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    page-break-after: always;
+  }
+
+  /* ── COPIE = demi-page A4 ── */
+  .copy {
+    width: 148.5mm;
+    height: 210mm;
+    padding: 5mm 6mm;
+    overflow: hidden;
+    border-right: 1.5px dashed #999;
+  }
+  .copy:last-child { border-right: none; }
+
+  /* ── EN-TÊTE ── */
+  .header {
+    border: 1.5pt solid #000;
+    margin-bottom: 3px;
+    padding: 2px 5px;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 7pt;
+  }
+  .header-top .school { font-weight: bold; font-size: 7.5pt; }
+  .header-top .version {
+    font-size: 20pt;
+    font-weight: 900;
+    border: 2pt solid #000;
+    padding: 0 5px;
+    line-height: 1;
+  }
+  .header-title {
+    text-align: center;
+    font-size: 9.5pt;
+    font-weight: bold;
+    margin: 2px 0 1px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .header-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    margin-top: 1px;
+  }
+  .header-student {
+    display: flex;
+    gap: 5px;
+    font-size: 7pt;
+    margin-top: 2px;
+    border-top: 0.5pt solid #000;
+    padding-top: 2px;
+    align-items: center;
+  }
+  .field { display: inline-flex; gap: 2px; align-items: center; }
+  .field span { border-bottom: 0.5pt solid #000; display: inline-block; }
+
+  /* ── TITRE EXERCICE ── */
+  .exercice { margin-top: 4px; }
+  .exo-title {
+    font-weight: bold;
+    font-size: 8pt;
+    background: #ddd;
+    padding: 1px 5px;
+    margin-bottom: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .exo-title .pts { font-size: 7pt; font-weight: normal; font-style: italic; }
+
+  /* ── QUESTION ── */
+  .question {
+    font-size: 7.5pt;
+    margin-bottom: 1px;
+    line-height: 1.3;
+    padding-left: 3px;
+  }
+  .question .qnum { font-weight: bold; }
+
+  /* ── ESPACES DE RÉPONSE ── */
+
+  /* Base commune */
+  .space {
+    border: 0.4pt solid #bbb;
+    margin: 1px 0 3px 3px;
+    border-radius: 1px;
+  }
+
+  /* Ex1 & Ex2 : lignes serrées 5mm — peu de place */
+  .space-xs {
+    height: 8mm;
+    background: repeating-linear-gradient(
+      to bottom, #fff, #fff 4.7mm, #ccc 4.7mm, #ccc 5mm
+    );
+  }
+  .space-sm {
+    height: 11mm;
+    background: repeating-linear-gradient(
+      to bottom, #fff, #fff 4.7mm, #ccc 4.7mm, #ccc 5mm
+    );
+  }
+
+  /* Ex3 : lignes larges bleues — priorité espace */
+  .space-eq-sm {
+    height: 16mm;
+    border: 0.5pt solid #5b78aa;
+    background: repeating-linear-gradient(
+      to bottom, #fff, #fff 6.7mm, #b8ccee 6.7mm, #b8ccee 7mm
+    );
+    margin: 1px 0 4px 3px;
+    border-radius: 1px;
+  }
+  .space-eq {
+    height: 24mm;
+    border: 0.5pt solid #5b78aa;
+    background: repeating-linear-gradient(
+      to bottom, #fff, #fff 6.7mm, #b8ccee 6.7mm, #b8ccee 7mm
+    );
+    margin: 1px 0 4px 3px;
+    border-radius: 1px;
+  }
+
+  /* Ex4 : espace moyen */
+  .space-md {
+    height: 16mm;
+    background: repeating-linear-gradient(
+      to bottom, #fff, #fff 5.7mm, #ccc 5.7mm, #ccc 6mm
+    );
+  }
+
+  /* ── IMPRESSION ── */
+  @media print {
+    body { background: white; }
+    .no-print { display: none !important; }
+    .page { margin: 0; box-shadow: none; page-break-after: always; }
+    .page:last-child { page-break-after: avoid; }
+  }
+  @page { size: A4 landscape; margin: 0; }
+
+  /* ── BOUTON ── */
+  .print-bar {
+    text-align: center; padding: 12px;
+    background: #1e40af; color: white; font-family: sans-serif;
+  }
+  .print-bar button {
+    background: white; color: #1e40af; border: none;
+    padding: 9px 28px; font-size: 13pt; font-weight: bold;
+    border-radius: 6px; cursor: pointer; margin: 0 8px;
+  }
+  .print-bar button:hover { background: #dbeafe; }
+  .print-bar p { margin-top: 5px; font-size: 9pt; opacity: 0.85; }
+</style>
+</head>
+<body>
+
+<div class="print-bar no-print">
+  <button onclick="window.print()">🖨️ Imprimer — 4 versions / 2 pages A4 paysage</button>
+  <p>Page 1 : Version A + B &nbsp;|&nbsp; Page 2 : Version C + D &nbsp;|&nbsp; Couper au trait pointillé → 1 copie / élève</p>
+</div>
+
+
+<!-- ══════════════════════ PAGE 1 : A + B ══════════════════════ -->
+<div class="page">
+
+  <!-- ████  VERSION A  ████ -->
+  <div class="copy">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="school">Lycée Collège Mouad Ibn Jabal — Salé</div>
+          <div>1ère Année APIC &nbsp;|&nbsp; Année scolaire 2025-2026</div>
+        </div>
+        <div class="version">A</div>
+      </div>
+      <div class="header-title">Contrôle N°1 — Semestre 1 — Mathématiques</div>
+      <div class="header-info"><span>Durée : 45 min</span><span>Barème : /20 pts</span></div>
+      <div class="header-student">
+        <div class="field">Nom &amp; Prénom :&nbsp;<span style="min-width:52mm"></span></div>
+        <div class="field">Classe :&nbsp;<span style="min-width:16mm"></span></div>
+        <div class="field">Note :&nbsp;<span style="min-width:11mm"></span></div>
+      </div>
+    </div>
+
+    <!-- EX 1 -->
+    <div class="exercice">
+      <div class="exo-title">Exercice 1 — Développer et réduire <span class="pts">(5 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> A = 3(n + 2) + 5(n + 1)</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">b)</span> B = 7n + 2×(−n + 3)</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">c)</span> C = (n + 2)²</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">d)</span> D = (n − 3)²</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">e)</span> E = (n + 5)(n − 5)</div>
+      <div class="space space-sm"></div>
+    </div>
+
+    <!-- EX 2 -->
+    <div class="exercice">
+      <div class="exo-title">Exercice 2 — Factoriser <span class="pts">(5 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> A = 2x + 4 &emsp; <span class="qnum">b)</span> B = 5x² + 2x</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">c)</span> C = x² + 2x + 1</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">d)</span> D = 25 − z²</div>
+      <div class="space space-sm"></div>
+    </div>
+
+    <!-- EX 3 ★ PRIORITÉ ESPACE ★ -->
+    <div class="exercice">
+      <div class="exo-title" style="background:#bfd4f0;">Exercice 3 — Résoudre les équations ★ <span class="pts">(7 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> x − 1 = 2</div>
+      <div class="space space-eq-sm"></div>
+      <div class="question"><span class="qnum">b)</span> 3x − 6 = 0</div>
+      <div class="space space-eq-sm"></div>
+      <div class="question"><span class="qnum">c)</span> 5x − 1 = 3x + 3</div>
+      <div class="space space-eq"></div>
+    </div>
+
+    <!-- EX 4 -->
+    <div class="exercice">
+      <div class="exo-title">Exercice 4 — Problème <span class="pts">(3 pts)</span></div>
+      <div class="question">Trouver deux entiers naturels <strong>successifs</strong> dont la somme est <strong>7</strong>.</div>
+      <div class="space space-md"></div>
+    </div>
+  </div><!-- fin A -->
+
+
+  <!-- ████  VERSION B  ████ -->
+  <div class="copy">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="school">Lycée Collège Mouad Ibn Jabal — Salé</div>
+          <div>1ère Année APIC &nbsp;|&nbsp; Année scolaire 2025-2026</div>
+        </div>
+        <div class="version">B</div>
+      </div>
+      <div class="header-title">Contrôle N°1 — Semestre 1 — Mathématiques</div>
+      <div class="header-info"><span>Durée : 45 min</span><span>Barème : /20 pts</span></div>
+      <div class="header-student">
+        <div class="field">Nom &amp; Prénom :&nbsp;<span style="min-width:52mm"></span></div>
+        <div class="field">Classe :&nbsp;<span style="min-width:16mm"></span></div>
+        <div class="field">Note :&nbsp;<span style="min-width:11mm"></span></div>
+      </div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title">Exercice 1 — Développer et réduire <span class="pts">(5 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> A = 4(x + 3) + 2(x − 1)</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">b)</span> B = 5x + 3×(−x + 2)</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">c)</span> C = (x + 3)²</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">d)</span> D = (x − 4)²</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">e)</span> E = (x + 6)(x − 6)</div>
+      <div class="space space-sm"></div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title">Exercice 2 — Factoriser <span class="pts">(5 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> A = 3x + 9 &emsp; <span class="qnum">b)</span> B = 4x² + 8x</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">c)</span> C = x² − 6x + 9</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">d)</span> D = 36 − x²</div>
+      <div class="space space-sm"></div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title" style="background:#bfd4f0;">Exercice 3 — Résoudre les équations ★ <span class="pts">(7 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> x + 3 = 7</div>
+      <div class="space space-eq-sm"></div>
+      <div class="question"><span class="qnum">b)</span> 2x − 4 = 0</div>
+      <div class="space space-eq-sm"></div>
+      <div class="question"><span class="qnum">c)</span> 4x + 1 = 2x + 9</div>
+      <div class="space space-eq"></div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title">Exercice 4 — Problème <span class="pts">(3 pts)</span></div>
+      <div class="question">Trouver deux entiers naturels <strong>successifs</strong> dont la somme est <strong>11</strong>.</div>
+      <div class="space space-md"></div>
+    </div>
+  </div><!-- fin B -->
+
+</div><!-- fin PAGE 1 -->
+
+
+<!-- ══════════════════════ PAGE 2 : C + D ══════════════════════ -->
+<div class="page">
+
+  <!-- ████  VERSION C  ████ -->
+  <div class="copy">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="school">Lycée Collège Mouad Ibn Jabal — Salé</div>
+          <div>1ère Année APIC &nbsp;|&nbsp; Année scolaire 2025-2026</div>
+        </div>
+        <div class="version">C</div>
+      </div>
+      <div class="header-title">Contrôle N°1 — Semestre 1 — Mathématiques</div>
+      <div class="header-info"><span>Durée : 45 min</span><span>Barème : /20 pts</span></div>
+      <div class="header-student">
+        <div class="field">Nom &amp; Prénom :&nbsp;<span style="min-width:52mm"></span></div>
+        <div class="field">Classe :&nbsp;<span style="min-width:16mm"></span></div>
+        <div class="field">Note :&nbsp;<span style="min-width:11mm"></span></div>
+      </div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title">Exercice 1 — Développer et réduire <span class="pts">(5 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> A = 2(m + 5) + 3(m − 2)</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">b)</span> B = 6m + 4×(−m + 1)</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">c)</span> C = (m + 4)²</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">d)</span> D = (m − 5)²</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">e)</span> E = (m + 7)(m − 7)</div>
+      <div class="space space-sm"></div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title">Exercice 2 — Factoriser <span class="pts">(5 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> A = 5m + 10 &emsp; <span class="qnum">b)</span> B = 3m² + 6m</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">c)</span> C = m² + 8m + 16</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">d)</span> D = 49 − m²</div>
+      <div class="space space-sm"></div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title" style="background:#bfd4f0;">Exercice 3 — Résoudre les équations ★ <span class="pts">(7 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> x − 4 = 5</div>
+      <div class="space space-eq-sm"></div>
+      <div class="question"><span class="qnum">b)</span> 4x − 8 = 0</div>
+      <div class="space space-eq-sm"></div>
+      <div class="question"><span class="qnum">c)</span> 6x + 2 = 4x + 10</div>
+      <div class="space space-eq"></div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title">Exercice 4 — Problème <span class="pts">(3 pts)</span></div>
+      <div class="question">Trouver deux entiers naturels <strong>successifs</strong> dont la somme est <strong>13</strong>.</div>
+      <div class="space space-md"></div>
+    </div>
+  </div><!-- fin C -->
+
+
+  <!-- ████  VERSION D  ████ -->
+  <div class="copy">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="school">Lycée Collège Mouad Ibn Jabal — Salé</div>
+          <div>1ère Année APIC &nbsp;|&nbsp; Année scolaire 2025-2026</div>
+        </div>
+        <div class="version">D</div>
+      </div>
+      <div class="header-title">Contrôle N°1 — Semestre 1 — Mathématiques</div>
+      <div class="header-info"><span>Durée : 45 min</span><span>Barème : /20 pts</span></div>
+      <div class="header-student">
+        <div class="field">Nom &amp; Prénom :&nbsp;<span style="min-width:52mm"></span></div>
+        <div class="field">Classe :&nbsp;<span style="min-width:16mm"></span></div>
+        <div class="field">Note :&nbsp;<span style="min-width:11mm"></span></div>
+      </div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title">Exercice 1 — Développer et réduire <span class="pts">(5 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> A = 5(k − 1) + 3(k + 4)</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">b)</span> B = 8k + 2×(−k + 5)</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">c)</span> C = (k + 1)²</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">d)</span> D = (k − 6)²</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">e)</span> E = (k + 8)(k − 8)</div>
+      <div class="space space-sm"></div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title">Exercice 2 — Factoriser <span class="pts">(5 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> A = 6k + 12 &emsp; <span class="qnum">b)</span> B = 7k² + 7k</div>
+      <div class="space space-xs"></div>
+      <div class="question"><span class="qnum">c)</span> C = k² − 10k + 25</div>
+      <div class="space space-sm"></div>
+      <div class="question"><span class="qnum">d)</span> D = 64 − k²</div>
+      <div class="space space-sm"></div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title" style="background:#bfd4f0;">Exercice 3 — Résoudre les équations ★ <span class="pts">(7 pts)</span></div>
+      <div class="question"><span class="qnum">a)</span> x + 5 = 9</div>
+      <div class="space space-eq-sm"></div>
+      <div class="question"><span class="qnum">b)</span> 5x − 10 = 0</div>
+      <div class="space space-eq-sm"></div>
+      <div class="question"><span class="qnum">c)</span> 7x − 3 = 5x + 5</div>
+      <div class="space space-eq"></div>
+    </div>
+
+    <div class="exercice">
+      <div class="exo-title">Exercice 4 — Problème <span class="pts">(3 pts)</span></div>
+      <div class="question">Trouver deux entiers naturels <strong>successifs</strong> dont la somme est <strong>15</strong>.</div>
+      <div class="space space-md"></div>
+    </div>
+  </div><!-- fin D -->
+
+</div><!-- fin PAGE 2 -->
+
+
+<!-- ══ CORRIGÉ (non imprimé) ══ -->
+<div class="no-print" style="max-width:900px;margin:30px auto;background:white;padding:25px;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,0.15);font-family:sans-serif;font-size:9pt;">
+  <h2 style="text-align:center;border-bottom:2px solid #1e40af;padding-bottom:8px;color:#1e40af;font-size:13pt;">📋 Corrigé — non imprimable</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:15px;margin-top:15px;">
+    <div style="border:2px solid #1e40af;border-radius:5px;padding:10px;">
+      <strong style="color:#1e40af;display:block;margin-bottom:6px;">Version A</strong>
+      <p><b>Ex1 :</b> a) 8n+11 &nbsp;b) 5n+6 &nbsp;c) n²+4n+4 &nbsp;d) n²−6n+9 &nbsp;e) n²−25</p>
+      <p style="margin-top:5px;"><b>Ex2 :</b> a) 2(x+2) &nbsp;b) x(5x+2) &nbsp;c) (x+1)² &nbsp;d) (5−z)(5+z)</p>
+      <p style="margin-top:5px;"><b>Ex3 :</b> a) x = 3 &nbsp;&nbsp;b) x = 2 &nbsp;&nbsp;c) x = 2</p>
+      <p style="margin-top:5px;"><b>Ex4 :</b> 3 et 4</p>
+    </div>
+    <div style="border:2px solid #16a34a;border-radius:5px;padding:10px;">
+      <strong style="color:#16a34a;display:block;margin-bottom:6px;">Version B</strong>
+      <p><b>Ex1 :</b> a) 6x+10 &nbsp;b) 2x+6 &nbsp;c) x²+6x+9 &nbsp;d) x²−8x+16 &nbsp;e) x²−36</p>
+      <p style="margin-top:5px;"><b>Ex2 :</b> a) 3(x+3) &nbsp;b) 4x(x+2) &nbsp;c) (x−3)² &nbsp;d) (6−x)(6+x)</p>
+      <p style="margin-top:5px;"><b>Ex3 :</b> a) x = 4 &nbsp;&nbsp;b) x = 2 &nbsp;&nbsp;c) x = 4</p>
+      <p style="margin-top:5px;"><b>Ex4 :</b> 5 et 6</p>
+    </div>
+    <div style="border:2px solid #d97706;border-radius:5px;padding:10px;">
+      <strong style="color:#d97706;display:block;margin-bottom:6px;">Version C</strong>
+      <p><b>Ex1 :</b> a) 5m+19 &nbsp;b) 2m+4 &nbsp;c) m²+8m+16 &nbsp;d) m²−10m+25 &nbsp;e) m²−49</p>
+      <p style="margin-top:5px;"><b>Ex2 :</b> a) 5(m+2) &nbsp;b) 3m(m+2) &nbsp;c) (m+4)² &nbsp;d) (7−m)(7+m)</p>
+      <p style="margin-top:5px;"><b>Ex3 :</b> a) x = 9 &nbsp;&nbsp;b) x = 2 &nbsp;&nbsp;c) x = 4</p>
+      <p style="margin-top:5px;"><b>Ex4 :</b> 6 et 7</p>
+    </div>
+    <div style="border:2px solid #7c3aed;border-radius:5px;padding:10px;">
+      <strong style="color:#7c3aed;display:block;margin-bottom:6px;">Version D</strong>
+      <p><b>Ex1 :</b> a) 8k+7 &nbsp;b) 6k+10 &nbsp;c) k²+2k+1 &nbsp;d) k²−12k+36 &nbsp;e) k²−64</p>
+      <p style="margin-top:5px;"><b>Ex2 :</b> a) 6(k+2) &nbsp;b) 7k(k+1) &nbsp;c) (k−5)² &nbsp;d) (8−k)(8+k)</p>
+      <p style="margin-top:5px;"><b>Ex3 :</b> a) x = 4 &nbsp;&nbsp;b) x = 2 &nbsp;&nbsp;c) x = 4</p>
+      <p style="margin-top:5px;"><b>Ex4 :</b> 7 et 8</p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
